@@ -1,12 +1,6 @@
 # 東京と大阪で家賃を比較する
 
-公開版（第3版）のHTML・CSS・JavaScriptと駅別家賃データを収録しています。
-
-## 開き方
-ZIPを展開し、同じフォルダ内の index.html をブラウザで開いてください。
-ビルドやパッケージのインストールは不要です。
-地図の表示にはインターネット接続が必要です。
-独自にホスティングする場合は、展開した4つのWebファイルを静的サイトとして配置してください。
+![画面のスクリーンショット](img/screenshot1.png)
 
 ## ファイル
 - index.html：画面構造
@@ -22,6 +16,3 @@ ZIPを展開し、同じフォルダ内の index.html をブラウザで開い�
   - https://www.desktoptetsu.com/quiz/all-stations.htm
 - 地図：OpenStreetMap contributors
   - https://www.openstreetmap.org/copyright
-
-データは取得時点のスナップショットです。一般公開や再配布を行う場合は、
-各データ提供元の利用条件・許諾を確認してください。
