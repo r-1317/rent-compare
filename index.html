@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf8">
+  <title>東京と大阪で家賃を比較する</title>
+  <meta name="description" content="東京と大阪の駅ごとの一人暮らし向け家賃相場を、同じ集計基準のデータで比較できます。">
+  <link rel="stylesheet" href="style.css">
+  <script src="stations.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="トップページ"><span class="brand-mark" aria-hidden="true">¥</span><span>東京と大阪で家賃を比較する</span></a>
+    <a href="#sources" class="source-link"><span class="info-icon">i</span> データ・出典</a>
+  </div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <div>
+      <div class="period"><span class="live-dot"></span> 2026年12月の家賃相場</div>
+      <h1>東京と大阪で<br class="mobile-break">家賃を比較する</h1>
+      <p>基準となる駅を選ぶと、もう一方の都府にある家賃の近い駅が見つかります。</p>
+    </div>
+    <div class="dataset-summary" aria-label="データ収録数">
+      <div><span>大阪府</span><strong id="osakaCount">—</strong><small>駅・表記</small></div>
+      <span class="summary-divider"></span>
+      <div><span>東京都</span><strong id="tokyoCount">—</strong><small>駅・表記</small></div>
+    </div>
+  </section>
+  <div class="layout">
+    <aside class="selection panel" aria-labelledby="selection-title">
+      <div class="selection-inner">
+        <div class="section-title"><span class="pin-symbol" aria-hidden="true">●</span><h2 id="selection-title">基準となる駅</h2></div>
+        <div class="field">
+          <label>都府を選択</label>
+          <div class="segment" id="prefSegment" role="group" aria-label="基準となる都府">
+            <button type="button" data-pref="osaka" aria-pressed="true">大阪府</button>
+            <button type="button" data-pref="tokyo" aria-pressed="false">東京都</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>駅の探し方</label>
+          <div class="segment subtle" id="modeSegment" role="group" aria-label="駅の探し方">
+            <button type="button" data-mode="city" aria-pressed="true">市区町村から</button>
+            <button type="button" data-mode="line" aria-pressed="false">路線から</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="groupSelect" id="groupLabel">市区町村</label>
+          <select id="groupSelect"></select>
+        </div>
+        <div class="field">
+          <label for="stationSearch">駅名で絞り込み <span class="optional">任意</span></label>
+          <div class="search-wrap"><span class="search-symbol" aria-hidden="true"></span><input id="stationSearch" type="search" placeholder="駅名・読みがなを入力" autocomplete="off"></div>
+        </div>
+        <div class="field station-field">
+          <label for="stationSelect">駅を選択 <span id="stationCount" class="optional"></span></label>
+          <select id="stationSelect"></select>
+        </div>
+      </div>
+      <div class="base-card" id="baseCard" aria-live="polite"></div>
+      <div class="selection-note"><span class="info-icon">i</span><p>家賃はワンルーム・1K・1DKの平均募集賃料です。管理費・共益費は含みません。</p></div>
+    </aside>
+    <section class="results panel" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <div class="results-heading">
+          <div><div class="compare-caption">比較先</div><h2 id="resultsTitle">東京都の駅</h2></div>
+          <div class="results-count"><strong id="resultCount">—</strong><span>件の相場データ</span></div>
+        </div>
+        <div class="result-actions">
+          <div class="sort-wrap"><label for="sortSelect">並び順</label>
+            <select id="sortSelect"><option value="desc" selected>家賃が高い順</option><option value="asc">家賃が安い順</option><option value="near">家賃差が小さい順</option></select>
+          </div>
+          <button id="jumpBtn" type="button" class="jump-btn"><span class="target-symbol" aria-hidden="true">◎</span> 最も近い駅へ</button>
+        </div>
+        <div id="comparisonMessage" class="comparison-message" aria-live="polite"></div>
+      </div>
+      <div class="table-header"><span>駅・所在地・路線</span><span>平均家賃 / 月</span><span>基準との差</span></div>
+      <div id="resultList" class="result-list" tabindex="0" aria-label="比較先の駅一覧（スクロールで全件を閲覧できます）"></div>
+      <div class="results-footer">
+        <label class="check-label"><input type="checkbox" id="includeMissing">相場未公表の駅も表示</label>
+        <span id="listStatus"></span>
+      </div>
+    </section>
+  </div>
+  <section class="data-note" id="sources">
+    <h2><span class="source-icon" aria-hidden="true">i</span> データについて</h2>
+    <div class="source-grid">
+      <div><h3>家賃相場の出典</h3><p>賃貸ラボ（株式会社アールラボ）の2026年12月19日更新分。最寄り駅別の掲載物件から算出された1R・1K・1DK平均賃料です。</p>
+        <ul><li><a target="_blank" rel="noopener noreferrer" href="https://chintai-lab.jp/tokyo/column/eki-yachin-souba/">東京賃貸ラボ・東京都の駅別家賃相場</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://chintai-lab.jp/osaka/column/eki-yachin-souba/">大阪賃貸ラボ・大阪府の駅別家賃相場</a></li></ul>
+      </div>
+      <div><h3>駅情報・地図</h3><p>駅の所在地・読みがな・座標は2026年7月31日時点の<a target="_blank" rel="noopener noreferrer" href="https://www.desktoptetsu.com/quiz/all-stations.htm">全国の鉄道旅客駅リスト</a>を使用。地図は<a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>。駅名や表記別に集計されたデータは、元の区分を維持しています。</p></div>
+    </div>
+    <div class="limitations"><strong>比較時の注意</strong><p>賃貸ラボは掲載物件が10件以上の駅を集計しています。一人暮らし向けの相場が公表されていない駅は「相場未公表」と表示し、近い家賃の比較対象から除外しています。駅名が同じでも複数の駅・路線がまとめられている場合があります。掲載件数は全間取りの合計であり、成約賃料ではありません。データは取得時点のもので自動更新されません。</p></div>
+  </section>
+  <footer class="page-footer">東京と大阪で家賃を比較する</footer>
+</main>
+<dialog id="detailDialog" aria-labelledby="detailTitle">
+  <div class="modal-content">
+    <div class="modal-top"><span class="modal-kicker">駅の詳細</span><button class="close-button" id="closeDialog" aria-label="詳細を閉じる" type="button">×</button></div>
+    <div id="detailBody"></div>
+  </div>
+</dialog>
+</body>
+</html>
